@@ -58,12 +58,65 @@ int main() {
             najviac[2][0] = i;
         }
     }
-    cout<<"3 najvacsie: "<<endl;
+    cout<<"najviac krat zobrazene: "<<endl;
     cout << najviac[0][0]<<": "<<najviac[0][1] << endl;
     cout << najviac[1][0]<<": "<<najviac[1][1] << endl;
     cout << najviac[2][0]<<": "<<najviac[2][1] << endl;
 
     cout<<"Vynasobene: "<<najviac[0][0]*najviac[1][0]*najviac[2][0]<<endl;
+
+
+    //                  **********
+    //                  * PART 2 *
+    //                  **********
+
+
+    int najmenej[3][2]= {
+        {0, 0},
+        {0, 0},
+        {0, 0},
+    };
+
+    for (int y = 0; y < 3; y++) {
+        for (int x = 0; x < 2; x++) {
+            najmenej[y][x] = najviac[x][y];
+        }
+    }
+
+    for (int i = 0; i < 999; i++) {
+        if (pocty[i] < najmenej[2][1] && pocty[i]!=0) {
+            najmenej[0][1] = najmenej[1][1];
+            najmenej[0][0] = najmenej[1][0];
+
+            najmenej[1][1] = najmenej[0][1];
+            najmenej[1][0] = najmenej[0][0];
+
+            najmenej[2][1] = pocty[i];
+            najmenej[2][0] = i;
+
+        } else if (pocty[i] < najmenej[1][1] && pocty[i]!=0) {
+            najmenej[0][1] = najmenej[1][1];
+            najmenej[0][0] = najmenej[1][0];
+
+            najmenej[1][1] = pocty[i];
+            najmenej[1][0] = i;
+
+        } else if (pocty[i] < najmenej[0][1] && pocty[i]!=0) {
+
+            najmenej[0][1] = pocty[i];
+            najmenej[0][0] = i;
+
+        }
+    }
+
+    cout<<"najmenej krat zobrazene: "<<endl;
+    cout << najmenej[0][0]<<": "<<najmenej[0][1] << endl;
+    cout << najmenej[1][0]<<": "<<najmenej[1][1] << endl;
+    cout << najmenej[2][0]<<": "<<najmenej[2][1] << endl;
+
+    cout<<"Vynasobene: "<<najmenej[0][0]*najmenej[1][0]*najmenej[2][0]<<endl;
+
+
     delete [] cisla;
 
 }
